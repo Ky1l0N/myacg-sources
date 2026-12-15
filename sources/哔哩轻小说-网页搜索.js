@@ -24,11 +24,13 @@ function manifest() {
 		//自述文件网址
 		readmeUrlList: [
 			"https://raw.githubusercontent.com/Ky1l0N/myacg-sources/main/README.md",
+			"https://cdn.jsdelivr.net/gh/Ky1l0N/myacg-sources@main/README.md",
 		],
 
 		//搜索源自动同步更新网址
 		syncList: {
 			"Github": "https://raw.githubusercontent.com/Ky1l0N/myacg-sources/main/sources/哔哩轻小说-网页搜索.js",
+			"jsDelivr": "https://cdn.jsdelivr.net/gh/Ky1l0N/myacg-sources@main/sources/哔哩轻小说-网页搜索.js",
 		},
 
 		//最近更新时间

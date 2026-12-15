@@ -20,6 +20,7 @@
 - 源仓库 `repository.json` 共 60 个条目，条目对应的 `.js` 文件全部存在；本次已从清单移除 3 个标记为失效的条目。
 - 提供的 `MyACG.apk`：package `yx.myacg.plus`，versionName `1.5.1.2_beta`，versionCode `20240216`。本次未修改 APK。新源的 `minMyACG: 20240122` 低于该 versionCode。
 - 导航站：首页轻小说区 20 张卡片，分类归档页 20 张卡片，站点 id 唯一；旧域名 `lightnovel.us` 已从站内清除。
+- 仓库上传后，在当前测试网络里直接访问 `raw.githubusercontent.com` 和 GitHub `/raw/` 地址超时，jsDelivr 镜像可以读取到仓库内容；MyACG 导入时优先尝试 jsDelivr 地址。
 
 ## 已知限制
 

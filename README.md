@@ -5,8 +5,9 @@
 > 本仓库不是上游官方发布。上游 README 已保存在 [README.upstream.md](README.upstream.md)。
 
 GitHub 仓库：<https://github.com/Ky1l0N/myacg-sources>  
-MyACG 存储库地址（直接用于导入）：  
-`https://raw.githubusercontent.com/Ky1l0N/myacg-sources/main/repository.json`
+MyACG 存储库地址（直接用于导入，任选其一）：  
+`https://cdn.jsdelivr.net/gh/Ky1l0N/myacg-sources@main/repository.json`（jsDelivr 镜像，本次测试网络可用）  
+`https://github.com/Ky1l0N/myacg-sources/raw/main/repository.json`（GitHub 地址，部分网络可能超时）
 
 ## 本次更新内容
 
@@ -39,7 +40,7 @@ MyACG 存储库地址（直接用于导入）：
 - 原清单中当前失效的 `动漫星球`、`哔哩轻小说`、`读一读小说网` 已移出导入清单。
 - 其余类别（漫画、动漫、网盘等）保持上游当前 master 的内容。
 - 完整文件共 146 个 `.js`，其中部分未列入 `repository.json`（上游同样如此，用于保留/历史目的）。
-- 本次新增的 7 个源都写入了指向本 GitHub 仓库的 `syncList` 和 `readmeUrlList`，可以逐个源自动同步；3 个本次刷新的既有源继续沿用上游的同步地址。
+- 本次新增的 7 个源都写入了指向本 GitHub 仓库和 jsDelivr 镜像的 `syncList` 和 `readmeUrlList`，可以逐个源自动同步；3 个本次刷新的既有源继续沿用上游的同步地址。
 
 ## 兼容性
 
@@ -56,11 +57,14 @@ MyACG 存储库地址（直接用于导入）：
 
 1. 打开 MyACG → **搜索源管理**；
 2. 右上角菜单 → **存储库** → 右上角 **＋**；
-3. 填入下面这个地址：
+3. 填入下面两个地址之一（哪个能打开就用哪个）：
 
    ```text
-   https://raw.githubusercontent.com/Ky1l0N/myacg-sources/main/repository.json
+   https://cdn.jsdelivr.net/gh/Ky1l0N/myacg-sources@main/repository.json
+   https://github.com/Ky1l0N/myacg-sources/raw/main/repository.json
    ```
+
+   本次测试网络里 `raw.githubusercontent.com` 和 GitHub `/raw/` 地址都超时，jsDelivr 镜像可用。GitHub 仓库已经上传；换一个网络环境后 GitHub 地址也许能打开，两个地址都可以试。
 
 4. 保存后，在仓库列表中导入或启用需要的源。
 
