@@ -92,7 +92,7 @@ function manifest() {
 	});
 }
 
-const baseUrl = "https://www.linovelib.com";
+const baseUrl = "https://www.bilinovel.com";
 /**
  * https://www.bilinovel.com
  * https://www.linovelib.com

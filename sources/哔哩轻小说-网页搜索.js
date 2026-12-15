@@ -19,7 +19,7 @@ function manifest() {
 		author: "MyACG轻小说源整理",
 
 		//搜索源版本号
-		version: 1,
+		version: 2,
 
 		//自述文件网址
 		readmeUrlList: [
@@ -34,7 +34,7 @@ function manifest() {
 		},
 
 		//最近更新时间
-		lastUpdateTime: 1797310282,
+		lastUpdateTime: 1797311152,
 
 		//类别（1:网页）
 		type: 1,
@@ -56,24 +56,34 @@ function manifest() {
 	});
 }
 
-// 使用主站；如果当前网络打不开，也可以尝试镜像 https://www.bilinovel.net
-var baseUrl = "https://www.linovelib.com";
+// 当前网页端主站是 https://www.bilinovel.com；镜像 https://www.bilinovel.net
+// 旧 PC 站 https://www.linovelib.com 仍可作为人工备用入口
+var baseUrl = "https://www.bilinovel.com";
+var searchSites = [
+	{ name: "主站", baseUrl: "https://www.bilinovel.com", favicon: "www.bilinovel.com" },
+	{ name: "镜像", baseUrl: "https://www.bilinovel.net", favicon: "www.bilinovel.net" }
+];
 
 /**
  * 搜索
  *
  * 哔哩轻小说的关键词搜索有图片验证码，MyACG 无法在搜索函数里代替用户完成。
- * 这个源只返回一个“打开搜索页”的结果，由用户在内置浏览器中手动完成验证码。
+ * 这个源只返回“打开搜索页”的快捷结果，由用户在内置浏览器中手动完成验证码。
+ * 同时给出当前主站和镜像入口。
  *
  * @param {string} key
  * @return {[{name, summary, coverUrl, url}]}
  */
 function search(key) {
-	var url = JavaUtils.urlJoin(baseUrl, "/search.html?searchkey=" + encodeURIComponent(key));
-	return JSON.stringify([{
-		name: "在哔哩轻小说搜索「" + key + "」",
-		summary: "点击后在内置浏览器打开搜索结果；首次可能需要输入图片验证码。",
-		coverUrl: "https://api.iowen.cn/favicon/www.linovelib.com.png",
-		url: url
-	}]);
+	var result = [];
+	for (var i = 0; i < searchSites.length; i++) {
+		var site = searchSites[i];
+		result.push({
+			name: "在哔哩轻小说（" + site.name + "）搜索「" + key + "」",
+			summary: "点击后在内置浏览器打开搜索结果；首次可能需要输入图片验证码。",
+			coverUrl: "https://api.iowen.cn/favicon/" + site.favicon + ".png",
+			url: JavaUtils.urlJoin(site.baseUrl, "/search.html?searchkey=" + encodeURIComponent(key))
+		});
+	}
+	return JSON.stringify(result);
 }
