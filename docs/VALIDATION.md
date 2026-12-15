@@ -1,0 +1,29 @@
+# 验证记录（2026-12-15）
+
+验证使用 Node.js 编写的 MyACG 兼容层：实现 `JavaUtils.httpRequest`、`urlJoin`、`response.code()`、`body().cssDocument()` 以及 Jsoup 风格的 `select/selectFirst/absUrl/text/attr/outerHtml`，通过真实网络请求运行源文件。
+
+## 新增源（6 本书源 + 1 个网页搜索快捷源）
+
+| 源文件 | 查询 | 搜索结果 | 目录 | 正文 |
+| --- | --- | ---: | --- | --- |
+| 轻之国度.js | 魔法禁书目录 | 20 | 1 个目录，1 个阅读器入口（站方首卷） | `contentProcessType: 2`，打开站内阅读器 |
+| 轻之文库.js | 魔法禁书目录 | 4 | 1 个目录，29 章 | `article-text` 解析成功，实测另一章正文 4644 字符 |
+| SF轻小说.js | 魔法禁书目录 | 13 | 1 个目录，224 章 | `contentProcessType: 2`，打开站内阅读器 |
+| 刺猬猫.js | 崩坏 | 10 | 1 个目录，211 章 | `contentProcessType: 2`，打开站内阅读器 |
+| カクヨム.js | 異世界 | 20 | 1 个目录，43 话 | `widget-episodeBody` 解析成功，首话 7064 字符 |
+| 次元姬.js | 异世界 | 10 | 22 个卷分组，658 章 | `contentProcessType: 2`，打开站内阅读器 |
+| 哔哩轻小说-网页搜索.js | 魔法禁书目录 | 1（网页搜索入口） | —（type 1，不是书籍源） | 返回搜索 URL，需在内置浏览器中手动完成图片验证码 |
+
+## 其他检查
+
+- 所有新增源的 `manifest()` 均可解析；source id 唯一，`minMyACG` 为 `20240122`。
+- 源仓库 `repository.json` 共 60 个条目，条目对应的 `.js` 文件全部存在；本次已从清单移除 3 个标记为失效的条目。
+- 提供的 `MyACG.apk`：package `yx.myacg.plus`，versionName `1.5.1.2_beta`，versionCode `20240216`。本次未修改 APK。新源的 `minMyACG: 20240122` 低于该 versionCode。
+- 导航站：首页轻小说区 20 张卡片，分类归档页 20 张卡片，站点 id 唯一；旧域名 `lightnovel.us` 已从站内清除。
+
+## 已知限制
+
+- 轻之国度当前站点的初始书目数据只默认载入首卷章节，所以源目录只显示该阅读器入口；进入站内阅读器后可使用站方的完整目录。
+- 哔哩轻小说搜索页当前需要人机验证，旧书籍源保持禁用并从仓库导入清单移除；替代的网页搜索快捷源会在内置浏览器中打开搜索页，验证码由用户手动完成。搜索源使用主站 `www.linovelib.com`，镜像 `www.bilinovel.net` 在测试时曾返回“搜索验证”页。
+- 真白萌、轻小说机翻机器人、部分日文站点没有本次可验证的公开接口，未强行编写源。
+- 站内阅读器模式的源依赖 Android WebView 加载网页；上面的测试验证了搜索、详情、目录和章节 URL，不替代真机上的最终点击阅读测试。
